@@ -1,0 +1,10 @@
+{
+    "autoload": {
+        "psr-4": {
+            "Lucifer\\": "App"
+        }
+    },
+    "require": {
+        "twig/twig": "^3.22"
+    }
+}

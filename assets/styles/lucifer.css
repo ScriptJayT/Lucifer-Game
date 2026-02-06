@@ -1,0 +1,67 @@
+header.page-header {
+    anchor-scope: --hint;
+    margin-block-end: var(--h2-space);
+
+    & h2 { margin-block-end: 0; }
+    & p { margin-block-start: 1ch; }
+    & button {
+        anchor-name: --hint;
+        line-height: 1;
+        padding: 0;
+        border: none;
+        background: none;
+    }
+    & [popover] {
+        position: absolute;
+        inset: 0;
+        top: anchor(bottom);
+        left: anchor(right);
+        max-width: 40ch;
+        padding: 1ch;
+        margin: 0;
+        border: 1px solid;
+        border-radius: 3px;
+        text-wrap: pretty;
+    }
+}
+
+form {
+    display: block;
+    width: fit-content;
+    text-align: end;
+    margin-inline-start: auto;
+    margin-block-end: 1lh;
+
+    & .record {
+        margin-block-end: 1ch;
+
+        & > span {
+            display: block;
+            font-size: 0.875em;
+            font-style: italic;
+        }
+    }
+}
+
+
+game-field {
+    display: block;
+    display: flow-root;
+
+    &:not(:defined) { min-height: calc(20vh + 30px + 5lh); }
+
+    & game-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border-inline: 1px solid;
+        border-block-start: 1px solid;
+    }
+    & game-visuals {
+        min-height: 20vh;
+        border: 1px solid;
+    }
+    & game-history {
+        border-block-end: 1px solid;
+        border-inline: 1px solid;
+    }
+}

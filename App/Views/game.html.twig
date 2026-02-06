@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ assetRoot }}/styles/app.css">
+    <link rel="stylesheet" href="{{ assetRoot }}/styles/lucifer.css">
+    <script type="module" src="{{ assetRoot }}/scripts/lucifer.js"></script>
+</head>
+<body>
+    <div id="App">
+        <header>
+            <h1>The devil always watches</h1>
+        </header>
+        <main>
+            <header class="page-header">
+                <h2> Let's play a game shall we? </h2>
+                <p>
+                    Take the last matchstick
+                    <button command="toggle-popover" commandfor="hint"> ℹ️ </button>
+                    <small id="hint" popover="hint">
+                        Tip: send back an uneven amount (or 3 at the end) to your adversary
+                    </small>
+                </p>
+            </header>
+            <form action="./post.php" method="post">
+                <p class="record">
+                    Wins recorded: {{ wins }} (stale)
+                    {% if wins < smartBotThresholds.low %}
+                        <span> Normal-Mode activated </span>
+                    {% endif %}
+                    {% if wins >= smartBotThresholds.low and wins < smartBotThresholds.high %}
+                        <span> 🧬 Smart-Mode activated </span>
+                    {% endif %}
+                    {% if wins >= smartBotThresholds.high %}
+                        <span> 🧬🧬 Destroy-Mode activated </span>
+                    {% endif %}
+                </p>
+                <hidden>
+                    <input type="hidden" name="method" value="delete">
+                    <input type="hidden" name="resetSession" value="resetGame">
+                </hidden>
+                <button type="submit">Reset streak</button>
+            </form>
+
+            <!-- https://pixabay.com/nl/vectors/overeenkomst-wedstrijden-vuur-1717377/ -->
+            <game-field
+                allowed-moves="{{ allowedMoves }}"
+                endpoint="./post.php"
+                start-count="{{ lucifers }}"
+                lucifer-asset="{{ asset }}"
+            >
+                <noscript> This game won't work without JavaScript enabled </noscript>
+            </game-field>
+        </main>
+        <footer>
+            <span>Hestia Jace</span>
+            <span>PHP Adv. Extra practice: Lucifer</span>
+        </footer>
+    </div>
+</body>
+</html>
